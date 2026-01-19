@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Lilac</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #e6c9ff, #f4e1ff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 22px;
+        text-align: center;
+        z-index: 10;
+        cursor: pointer;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 45px 55px;
+        border-radius: 22px;
+        text-align: center;
+        box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+        animation: fadeIn 2s ease;
+    }
+
+    h1 {
+        color: #8a4dbf;
+        font-size: 50px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: #555;
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    .heart {
+        font-size: 42px;
+        color: #b57edc;
+        margin-bottom: 10px;
+        animation: beat 1.2s infinite;
+    }
+
+    @keyframes beat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.25); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Audio -->
+<audio id="bgMusic" loop>
+    <source src="kolyak_watuna.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 👆 Tap Overlay -->
+<div class="overlay" id="tapScreen">
+    👉 Tap anywhere to start music 🎶
+</div>
+
+<div class="card">
+    <div class="heart">💜</div>
+    <h1>Happy Birthday Lilac</h1>
+    <p>
+        May your life always bloom with beauty,  
+        happiness, and soft lilac dreams 🌸✨
+    </p>
+</div>
+
+<script>
+    const overlay = document.getElementById("tapScreen");
+    const music = document.getElementById("bgMusic");
+
+    overlay.addEventListener("click", () => {
+        music.play();
+        overlay.style.display = "none";
+    });
+</script>
+
+</body>
+</html>
